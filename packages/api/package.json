@@ -1,0 +1,31 @@
+{
+  "name": "@jawagsac/api",
+  "version": "1.0.0",
+  "description": "OpenAPI contract, generated types, typed client and MSW handlers for the Jawagsac back-office API",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./mocks": "./src/mocks/browser.ts",
+    "./mocks/handlers": "./src/mocks/handlers.ts"
+  },
+  "scripts": {
+    "codegen": "openapi-typescript openapi.yaml -o src/generated/schema.ts --root-types --root-types-no-schema-prefix",
+    "codegen:check": "openapi-typescript openapi.yaml -o src/generated/schema.ts --root-types --root-types-no-schema-prefix --check",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@jawagsac/config": "workspace:*",
+    "eslint": "10.16.0",
+    "openapi-typescript": "7.13.0",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "msw": "3.0.9",
+    "openapi-fetch": "0.17.0",
+    "openapi-msw": "2.1.1"
+  }
+}

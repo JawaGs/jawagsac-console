@@ -43,6 +43,20 @@
       "outputs": [
         "storybook-static/**"
       ]
+    },
+    "codegen": {
+      "inputs": [
+        "openapi.yaml"
+      ],
+      "outputs": [
+        "src/generated/**"
+      ]
+    },
+    "codegen:check": {
+      "inputs": [
+        "openapi.yaml",
+        "src/generated/**"
+      ]
     }
   }
 }

@@ -1,0 +1,184 @@
+openapi: 3.1.0
+info:
+  title: Jawagsac Supply back-office API
+  version: 1.0.0
+  description: >
+    Catalog and order data for the Jawagsac Console. There is no real backend:
+    in development and in the deployed demo, Mock Service Worker answers these
+    requests in the browser, with handlers typed against this document.
+servers:
+  - url: /api
+paths:
+  /products:
+    get:
+      operationId: listProducts
+      summary: List products, optionally filtered
+      parameters:
+        - name: category
+          in: query
+          description: Only products in this category.
+          schema:
+            $ref: "#/components/schemas/Category"
+        - name: search
+          in: query
+          description: Case-insensitive match on product name or SKU.
+          schema:
+            type: string
+        - name: stockStatus
+          in: query
+          description: Only products with this stock status.
+          schema:
+            $ref: "#/components/schemas/StockStatus"
+      responses:
+        "200":
+          description: Matching products.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductList"
+  /orders:
+    get:
+      operationId: listOrders
+      summary: List orders, newest first
+      parameters:
+        - name: status
+          in: query
+          description: Only orders with this status.
+          schema:
+            $ref: "#/components/schemas/OrderStatus"
+      responses:
+        "200":
+          description: Matching orders, without their line items.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrderList"
+  /orders/{id}:
+    get:
+      operationId: getOrder
+      summary: Get one order with its line items
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            examples: [SO-2041]
+      responses:
+        "200":
+          description: The order.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "404":
+          description: No order with this id.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+components:
+  schemas:
+    Category:
+      type: string
+      enum: [packaging, safety, shelving, tools, material-handling]
+    StockStatus:
+      type: string
+      description: Derived from stock. Below 10 units is low stock; 0 is out of stock.
+      enum: [in-stock, low-stock, out-of-stock]
+    Product:
+      type: object
+      required: [sku, name, category, stock, price, stockStatus]
+      properties:
+        sku:
+          type: string
+          examples: [JW-1001]
+        name:
+          type: string
+        category:
+          $ref: "#/components/schemas/Category"
+        stock:
+          type: integer
+          minimum: 0
+        price:
+          type: number
+          description: Unit price in USD.
+        stockStatus:
+          $ref: "#/components/schemas/StockStatus"
+    ProductList:
+      type: object
+      required: [items, total, lowStockThreshold]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Product"
+        total:
+          type: integer
+        lowStockThreshold:
+          type: integer
+          description: Products with less stock than this are low on stock.
+    OrderStatus:
+      type: string
+      enum: [pending, processing, shipped, delivered, cancelled]
+    OrderSummary:
+      type: object
+      required: [id, customer, placedAt, status, total, itemCount]
+      properties:
+        id:
+          type: string
+        customer:
+          type: string
+        placedAt:
+          type: string
+          format: date
+        status:
+          $ref: "#/components/schemas/OrderStatus"
+        total:
+          type: number
+          description: Order total in USD.
+        itemCount:
+          type: integer
+    OrderLine:
+      type: object
+      required: [sku, name, quantity, unitPrice]
+      properties:
+        sku:
+          type: string
+        name:
+          type: string
+        quantity:
+          type: integer
+          minimum: 1
+        unitPrice:
+          type: number
+    Order:
+      allOf:
+        - $ref: "#/components/schemas/OrderSummary"
+        - type: object
+          required: [lines]
+          properties:
+            lines:
+              type: array
+              items:
+                $ref: "#/components/schemas/OrderLine"
+    OrderList:
+      type: object
+      required: [items, total]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/OrderSummary"
+        total:
+          type: integer
+    Problem:
+      type: object
+      required: [title, status]
+      properties:
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string

@@ -1,6 +1,7 @@
 import { federation } from "@module-federation/vite";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
+import { msw } from "msw/vite";
 import { defineConfig } from "vite";
 
 export default defineConfig({
@@ -12,6 +13,8 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    // Worker for standalone mode (inside the shell, the shell's worker answers).
+    msw({ mode: "worker-only" }),
     federation({
       name: "inventory",
       filename: "remoteEntry.js",

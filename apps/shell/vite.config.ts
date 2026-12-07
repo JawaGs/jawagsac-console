@@ -1,6 +1,7 @@
 import { federation } from "@module-federation/vite";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
+import { msw } from "msw/vite";
 import { defineConfig, loadEnv } from "vite";
 
 export default defineConfig(({ mode }) => {
@@ -16,6 +17,9 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       tailwindcss(),
+      // Serves mockServiceWorker.js in dev and emits it in the build: the
+      // deployed demo has no backend, the mock API runs in the browser.
+      msw({ mode: "worker-only" }),
       federation({
         name: "shell",
         // Remotes are resolved from their mf-manifest.json at runtime, so a

@@ -1,21 +1,15 @@
-// Stub catalog until phase 3 replaces it with the typed API client + MSW.
-export type Category = "packaging" | "safety" | "shelving" | "tools" | "material-handling";
+import type { Category, Order, OrderLine, OrderStatus, Product, StockStatus } from "../generated/schema";
 
-export interface Product {
-  sku: string;
-  name: string;
-  category: Category;
-  stock: number;
-  price: number;
+// Fictional catalog and orders served by the mock API. Deterministic, so
+// screenshots and tests are stable.
+
+export const LOW_STOCK_THRESHOLD = 10;
+
+export function stockStatus(stock: number): StockStatus {
+  if (stock <= 0) return "out-of-stock";
+  if (stock < LOW_STOCK_THRESHOLD) return "low-stock";
+  return "in-stock";
 }
-
-export const categoryLabels: Record<Category, string> = {
-  packaging: "Packaging",
-  safety: "Safety",
-  shelving: "Shelving",
-  tools: "Tools",
-  "material-handling": "Material handling",
-};
 
 const catalog: Array<[string, Category, number]> = [
   ["Packing tape, 36 rolls", "packaging", 54],
@@ -60,14 +54,36 @@ const catalog: Array<[string, Category, number]> = [
   ["Furniture dolly", "material-handling", 34],
 ];
 
-// Deterministic stock levels: 3 out of stock, 7 low, the rest healthy.
+// 3 out of stock, 7 low, the rest healthy.
 const stockFor = (index: number) =>
   index % 13 === 5 ? 0 : index % 6 === 2 ? 3 + (index % 7) : 12 + ((index * 17) % 140);
 
-export const products: Product[] = catalog.map(([name, category, price], index) => ({
-  sku: `JW-${String(1001 + index)}`,
-  name,
-  category,
-  stock: stockFor(index),
-  price,
-}));
+export const products: Product[] = catalog.map(([name, category, price], index) => {
+  const stock = stockFor(index);
+  return { sku: `JW-${1001 + index}`, name, category, stock, price, stockStatus: stockStatus(stock) };
+});
+
+const customers = [
+  "Northwind Depot", "Harbor Supplies", "Cedar Logistics", "Summit Hardware", "Bluewater Freight",
+  "Ironbridge Works", "Maple Street Market", "Granite Builders", "Riverside Storage", "Pinecrest Retail",
+];
+
+const statuses: OrderStatus[] = ["pending", "processing", "shipped", "delivered", "delivered", "shipped", "cancelled"];
+
+const round2 = (value: number) => Math.round(value * 100) / 100;
+
+export const orders: Order[] = Array.from({ length: 25 }, (_, index) => {
+  const lines: OrderLine[] = Array.from({ length: 1 + (index % 3) }, (_, line) => {
+    const product = products[(index * 5 + line * 11) % products.length]!;
+    return { sku: product.sku, name: product.name, unitPrice: product.price, quantity: 1 + ((index + line) % 5) };
+  });
+  return {
+    id: `SO-${2041 + index}`,
+    customer: customers[index % customers.length]!,
+    placedAt: new Date(Date.UTC(2026, 10, 30 - index)).toISOString().slice(0, 10),
+    status: statuses[index % statuses.length]!,
+    total: round2(lines.reduce((sum, l) => sum + l.quantity * l.unitPrice, 0)),
+    itemCount: lines.reduce((sum, l) => sum + l.quantity, 0),
+    lines,
+  };
+});
