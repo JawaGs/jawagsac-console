@@ -1,10 +1,12 @@
 {
   "name": "@jawagsac/design-system",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Jawagsac Console design system: tokens, theming and React components",
   "private": true,
   "type": "module",
-  "sideEffects": ["**/*.css"],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "exports": {
     ".": "./src/index.ts",
     "./tokens.css": "./src/styles/tokens.css"
@@ -12,7 +14,10 @@
   "scripts": {
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run --project=source --project=unit",
+    "test:stories": "vitest run --project=storybook-light --project=storybook-dark",
+    "storybook": "storybook dev -p 6006 --no-open",
+    "build-storybook": "storybook build -o storybook-static"
   },
   "peerDependencies": {
     "react": "^19.3.0",
@@ -20,14 +25,25 @@
   },
   "devDependencies": {
     "@jawagsac/config": "workspace:*",
+    "@storybook/addon-a11y": "11.0.3",
+    "@storybook/addon-docs": "11.0.3",
+    "@storybook/addon-vitest": "11.0.3",
+    "@storybook/react-vite": "11.0.3",
+    "@tailwindcss/vite": "4.3.5",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "@vitest/browser": "5.1.2",
+    "@vitest/browser-playwright": "5.1.2",
     "eslint": "10.16.0",
-    "jsdom": "31.0.1",
+    "eslint-plugin-storybook": "11.0.3",
+    "playwright": "1.65.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "storybook": "11.0.3",
+    "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
     "vite": "8.4.1",
     "vitest": "5.1.2"

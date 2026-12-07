@@ -21,7 +21,9 @@
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "preview": "turbo run preview",
-    "serve:prod": "turbo run build && turbo run preview"
+    "serve:prod": "turbo run build && turbo run preview",
+    "test:stories": "turbo run test:stories",
+    "storybook": "pnpm --filter @jawagsac/design-system storybook"
   },
   "devDependencies": {
     "turbo": "2.11.14"

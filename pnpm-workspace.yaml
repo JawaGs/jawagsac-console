@@ -1,3 +1,15 @@
 packages:
   - "apps/*"
   - "packages/*"
+minimumReleaseAgeExclude:
+  - "@storybook/addon-a11y@11.0.3"
+  - "@storybook/addon-docs@11.0.3"
+  - "@storybook/addon-vitest@11.0.3"
+  - "@storybook/builder-vite@11.0.3"
+  - "@storybook/react-vite@11.0.3"
+  - "@storybook/react@11.0.3"
+  - eslint-plugin-storybook@11.0.3
+  - storybook@11.0.3
+allowBuilds:
+  # Storybook depends on esbuild; its postinstall only checks the platform binary.
+  esbuild: true

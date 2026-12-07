@@ -10,3 +10,5 @@ coverage
 .__mf__temp
 test-results
 playwright-report
+storybook-static
+.vitest

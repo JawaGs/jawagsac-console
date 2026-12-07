@@ -23,7 +23,7 @@ export default defineConfig({
       shared: {
         react: { singleton: true, requiredVersion: "^19.3.0" },
         "react-dom": { singleton: true, requiredVersion: "^19.3.0" },
-        "@jawagsac/design-system": { singleton: true, requiredVersion: "^0.1.0" },
+        "@jawagsac/design-system": { singleton: true, requiredVersion: "^0.2.0" },
       },
     }),
   ],

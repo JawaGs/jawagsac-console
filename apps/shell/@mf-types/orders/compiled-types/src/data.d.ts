@@ -1,8 +1,16 @@
-export type OrderStatus = "pending" | "shipped" | "delivered";
-export interface OrderStub {
+export type OrderStatus = "pending" | "processing" | "shipped" | "delivered" | "cancelled";
+export interface OrderLine {
+    sku: string;
+    name: string;
+    quantity: number;
+    unitPrice: number;
+}
+export interface Order {
     id: string;
     customer: string;
+    placedAt: string;
     status: OrderStatus;
-    total: number;
+    lines: OrderLine[];
 }
-export declare const orders: OrderStub[];
+export declare const statusLabels: Record<OrderStatus, string>;
+export declare const orders: Order[];

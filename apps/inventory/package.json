@@ -9,7 +9,7 @@
     "preview": "vite preview --port 4174 --strictPort",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run"
   },
   "dependencies": {
     "@jawagsac/design-system": "workspace:*",

@@ -50,7 +50,7 @@ function OrdersPage() {
 function StatusPage() {
   const names = Object.keys(remoteManifestUrls) as RemoteName[];
   return (
-    <Card title="Federation status" eyebrow="Where each part of this page comes from">
+    <Card titleAs="h1" title="Federation status" eyebrow="Where each part of this page comes from">
       <ul className="space-y-2 text-sm">
         {names.map((name) => (
           <li key={name}>
@@ -66,7 +66,7 @@ function StatusPage() {
 
 function NotFoundPage() {
   return (
-    <Card title="Page not found">
+    <Card titleAs="h1" title="Page not found">
       <p className="text-sm text-muted">This page doesn't exist in the console.</p>
     </Card>
   );

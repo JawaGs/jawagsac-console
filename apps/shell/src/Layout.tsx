@@ -28,19 +28,20 @@ export function Layout() {
           <Link to="/" className="font-semibold tracking-tight">
             Jawagsac Console
           </Link>
-          <nav aria-label="Main" className="flex flex-1 flex-wrap gap-1">
+          <nav aria-label="Main" className="order-last -mx-3 flex w-full gap-1 overflow-x-auto sm:order-none sm:mx-0 sm:w-auto sm:flex-1">
             {navItems.map((item) => (
               // NavLink sets aria-current="page" on the active item; "/" only matches the home page.
               <NavLink
                 key={item.to}
                 to={item.to}
-                className="rounded-md px-3 py-1.5 text-sm text-muted hover:bg-surface-raised hover:text-text aria-[current=page]:bg-surface-raised aria-[current=page]:text-text"
+                className="shrink-0 rounded-md px-3 py-1.5 text-sm text-muted hover:bg-surface-raised hover:text-text aria-[current=page]:bg-surface-raised aria-[current=page]:text-text"
               >
                 {item.label}
               </NavLink>
             ))}
           </nav>
           <Button
+            className="ml-auto sm:ml-0"
             variant="ghost"
             size="sm"
             onClick={toggleTheme}
