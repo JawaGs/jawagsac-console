@@ -40,7 +40,7 @@ const meta = preview.meta({
   },
   args: {
     title: "Order SO-2041",
-    description: "Placed by Northwind Depot on Dec 3",
+    description: "Placed by Northfield Depot on Dec 3",
     children: <p className="text-sm">3 items · $1,280.00 · Pending shipment</p>,
   },
 });

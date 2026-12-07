@@ -64,7 +64,7 @@ export const products: Product[] = catalog.map(([name, category, price], index) 
 });
 
 const customers = [
-  "Northwind Depot", "Harbor Supplies", "Cedar Logistics", "Summit Hardware", "Bluewater Freight",
+  "Northfield Depot", "Harbor Supplies", "Cedar Logistics", "Summit Hardware", "Bluewater Freight",
   "Ironbridge Works", "Maple Street Market", "Granite Builders", "Riverside Storage", "Pinecrest Retail",
 ];
 

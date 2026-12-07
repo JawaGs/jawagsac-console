@@ -1,0 +1,34 @@
+name: E2E (production)
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: Shell URL to test
+        default: https://jawagsac-console.vercel.app
+  schedule:
+    - cron: "0 7 * * 1" # Mondays: catch a remote that broke the deployed console
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @jawagsac/e2e exec playwright install --with-deps chromium
+      - run: pnpm --filter @jawagsac/e2e test:e2e:prod
+        env:
+          BASE_URL: ${{ inputs.base_url || 'https://jawagsac-console.vercel.app' }}
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: e2e-production-report
+          path: e2e/playwright-report

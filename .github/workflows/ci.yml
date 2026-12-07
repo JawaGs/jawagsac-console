@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Lint, typecheck, test, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6 # version from packageManager in package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # The design system's unit and Storybook tests run in real Chromium (Vitest browser mode).
+      - run: pnpm --filter @jawagsac/design-system exec playwright install --with-deps chromium
+      - name: Lint, typecheck, unit tests, build
+        run: pnpm exec turbo run lint typecheck test build
+      - name: Storybook accessibility checks (every story, light and dark)
+        run: pnpm exec turbo run test:stories
+      - name: API codegen is up to date with openapi.yaml
+        run: pnpm exec turbo run codegen:check
+
+  e2e:
+    name: E2E (local production builds)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @jawagsac/e2e exec playwright install --with-deps chromium
+      - name: Shell + both remotes on three ports, desktop and phone
+        run: pnpm exec turbo run test:e2e
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: e2e-report
+          path: e2e/playwright-report
+          retention-days: 14
+
+  visual:
+    name: Visual regression (Storybook, light and dark)
+    runs-on: ubuntu-latest
+    # Same image that generated the committed baselines (visual-baselines.yml).
+    container: mcr.microsoft.com/playwright:v1.65.2-noble
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec turbo run test:visual
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: visual-diffs
+          path: |
+            packages/design-system/test-results
+            packages/design-system/playwright-report
+          retention-days: 14

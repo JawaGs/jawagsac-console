@@ -15,7 +15,7 @@ function Harness() {
         open={open}
         onClose={() => setOpen(false)}
         title="Order SO-2041"
-        description="Placed by Northwind Depot"
+        description="Placed by Northfield Depot"
         actions={<Button onClick={() => setOpen(false)}>Done</Button>}
       >
         <p>Three items, pending shipment.</p>
@@ -39,7 +39,7 @@ describe("Dialog", () => {
   it("opens as a modal named by its title and described by its description", async () => {
     const dialog = await openDialog();
     expect(dialog).toBeVisible();
-    expect(dialog).toHaveAccessibleDescription("Placed by Northwind Depot");
+    expect(dialog).toHaveAccessibleDescription("Placed by Northfield Depot");
     expect(dialog.matches(":modal")).toBe(true);
   });
 

@@ -14,3 +14,7 @@ storybook-static
 .vitest
 .vercel
 .env*
+
+# Visual baselines: only the Linux ones (CI) are committed
+packages/design-system/visual/__screenshots__/*
+!packages/design-system/visual/__screenshots__/linux/
