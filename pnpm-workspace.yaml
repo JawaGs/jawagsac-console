@@ -1,6 +1,7 @@
 packages:
   - "apps/*"
   - "packages/*"
+  - "e2e"
 minimumReleaseAgeExclude:
   - "@storybook/addon-a11y@11.0.3"
   - "@storybook/addon-docs@11.0.3"

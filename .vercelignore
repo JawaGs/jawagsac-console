@@ -1,0 +1,11 @@
+node_modules
+**/node_modules
+**/dist
+**/storybook-static
+**/.turbo
+**/.vitest
+**/test-results
+**/playwright-report
+.mf-types-build
+**/.mf-types-build
+.env*.local

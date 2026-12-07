@@ -1,5 +1,14 @@
-import { Card } from "@jawagsac/design-system";
-import { Component, Suspense, lazy, type ComponentProps, type ComponentType, type LazyExoticComponent, type ReactNode } from "react";
+import { Button, Card } from "@jawagsac/design-system";
+import {
+  Component,
+  Suspense,
+  lazy,
+  useState,
+  type ComponentProps,
+  type ComponentType,
+  type LazyExoticComponent,
+  type ReactNode,
+} from "react";
 import { loadRemoteModule, remoteLabels, remoteOf, type RemoteModuleId, type RemoteModules } from "./remotes";
 
 interface ErrorBoundaryProps {
@@ -26,8 +35,8 @@ class RemoteErrorBoundary extends Component<ErrorBoundaryProps, { failed: boolea
 const lazyRemote = (id: RemoteModuleId) =>
   lazy(async () => ({ default: (await loadRemoteModule(id)).default as ComponentType<object> }));
 
-// One lazy component per exposed module, created once at module load. Props are
-// checked at the call site (RemoteSlotProps); here every module is a plain component.
+// One lazy component per exposed module, created outside render. "Try again"
+// swaps in a fresh one, because a lazy component remembers its failure.
 const lazyModules: Record<RemoteModuleId, LazyExoticComponent<ComponentType<object>>> = {
   "inventory/App": lazyRemote("inventory/App"),
   "inventory/Widget": lazyRemote("inventory/Widget"),
@@ -44,19 +53,31 @@ interface RemoteSlotProps<K extends RemoteModuleId> {
 }
 
 /**
- * Renders one exposed module of a remote. A remote that fails to load or
- * throws while rendering is contained here; the rest of the shell keeps working.
- * (Phase 4 adds a load timeout and the status page instrumentation.)
+ * Renders one exposed module of a remote. A remote that is down, too slow
+ * (timeout) or throws while rendering is contained here: the shell shows a
+ * fallback and the rest of the page keeps working.
  */
 export function RemoteSlot<K extends RemoteModuleId>({ id, props }: RemoteSlotProps<K>) {
+  const [attempt, setAttempt] = useState(0);
   const LazyComponent: ComponentType<object> = lazyModules[id as RemoteModuleId];
   const label = remoteLabels[remoteOf(id)];
 
+  const retry = () => {
+    lazyModules[id as RemoteModuleId] = lazyRemote(id);
+    setAttempt((n) => n + 1);
+  };
+
   return (
     <RemoteErrorBoundary
+      key={attempt}
       fallback={
         <Card title={`${label} is unavailable right now`} role="alert">
-          <p className="text-sm text-muted">The rest of the console keeps working. Try again in a few minutes.</p>
+          <p className="mb-3 text-sm text-muted">
+            This part of the console is deployed separately and could not be reached. Everything else keeps working.
+          </p>
+          <Button size="sm" variant="secondary" onClick={retry}>
+            Try again
+          </Button>
         </Card>
       }
     >

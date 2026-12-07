@@ -4,6 +4,8 @@ import react from "@vitejs/plugin-react";
 import { msw } from "msw/vite";
 import { defineConfig } from "vite";
 
+const buildTime = new Date().toISOString();
+
 export default defineConfig({
   // Relative base: chunks resolve against the URL the remote entry was loaded
   // from, so the same build works standalone and inside a host on another origin.
@@ -18,7 +20,15 @@ export default defineConfig({
     federation({
       name: "orders",
       filename: "remoteEntry.js",
-      manifest: true,
+      manifest: {
+        // Stamp the build time into mf-manifest.json; the shell's Federation
+        // status page shows it next to the version (metaData.buildInfo.buildVersion).
+        // The plugin calls this once for the manifest (as `stats`) and once for mf-stats.json.
+        additionalData: ({ stats }) => {
+          const metaData = stats.metaData as { buildInfo?: Record<string, string> } | undefined;
+          if (metaData?.buildInfo) metaData.buildInfo.buildTime = buildTime;
+        },
+      },
       exposes: {
         "./App": "./src/App.tsx",
         "./Widget": "./src/Widget.tsx",

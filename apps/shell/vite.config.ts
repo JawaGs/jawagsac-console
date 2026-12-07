@@ -24,6 +24,14 @@ export default defineConfig(({ mode }) => {
         name: "shell",
         // Remotes are resolved from their mf-manifest.json at runtime, so a
         // remote can redeploy without rebuilding the shell.
+        // Fetch a remote's entry only when one of its modules is first used.
+        // The default ("version-first") fetches every remote at startup to
+        // negotiate shared versions, so one remote being down adds errors and
+        // latency to every page. With loaded-first the plugin only registers
+        // remotes it sees in static imports; the shell uses loadRemote(), so it
+        // registers them itself at startup (src/remotes.ts, initRemotes).
+        shareStrategy: "loaded-first",
+        // Declared here for type generation (dts) and the manifest.
         remotes: {
           inventory: remote("inventory", env.VITE_INVENTORY_MANIFEST_URL),
           orders: remote("orders", env.VITE_ORDERS_MANIFEST_URL),

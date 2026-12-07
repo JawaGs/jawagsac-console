@@ -1,6 +1,6 @@
 import { Button } from "@jawagsac/design-system";
 import { Link, NavLink, Outlet } from "react-router";
-import type { RemoteAppProps } from "./remotes";
+import { remoteLabels, simulatedDown, type RemoteAppProps } from "./remotes";
 import { useTheme } from "./theme";
 
 const navItems = [
@@ -50,6 +50,15 @@ export function Layout() {
             {theme === "dark" ? "Light theme" : "Dark theme"}
           </Button>
         </div>
+        {simulatedDown && (
+          <div role="note" className="border-b border-warning bg-warning/15 px-6 py-2 text-center text-sm">
+            Demo: the {remoteLabels[simulatedDown]} app is simulated as down. The rest of the console keeps working.{" "}
+            {/* Full page load on purpose: the simulation is chosen when the console starts. */}
+            <a href="/" className="font-medium underline">
+              End simulation
+            </a>
+          </div>
+        )}
       </header>
 
       <main className="mx-auto max-w-6xl px-6 py-8">

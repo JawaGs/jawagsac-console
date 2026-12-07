@@ -2,7 +2,7 @@ import { Card } from "@jawagsac/design-system";
 import type { RouteObject } from "react-router";
 import { Layout, useRemoteProps } from "./Layout";
 import { RemoteSlot } from "./RemoteSlot";
-import { remoteLabels, remoteManifestUrls, type RemoteName } from "./remotes";
+import { StatusPage } from "./StatusPage";
 
 // The shell owns routing. Remotes get their base path as a prop and never
 // import the router, so React Router is not in the shared scope.
@@ -45,23 +45,6 @@ function InventoryPage() {
 
 function OrdersPage() {
   return <RemoteSlot id="orders/App" props={useRemoteProps("/orders")} />;
-}
-
-function StatusPage() {
-  const names = Object.keys(remoteManifestUrls) as RemoteName[];
-  return (
-    <Card titleAs="h1" title="Federation status" eyebrow="Where each part of this page comes from">
-      <ul className="space-y-2 text-sm">
-        {names.map((name) => (
-          <li key={name}>
-            <span className="font-medium">{remoteLabels[name]}</span>{" "}
-            <span className="text-muted">is loaded from</span>{" "}
-            <code className="break-all font-mono">{remoteManifestUrls[name]}</code>
-          </li>
-        ))}
-      </ul>
-    </Card>
-  );
 }
 
 function NotFoundPage() {

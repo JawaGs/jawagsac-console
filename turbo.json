@@ -57,6 +57,18 @@
         "openapi.yaml",
         "src/generated/**"
       ]
+    },
+    "test:e2e": {
+      "dependsOn": [
+        "^build"
+      ],
+      "cache": false
+    },
+    "test:e2e:prod": {
+      "cache": false,
+      "env": [
+        "BASE_URL"
+      ]
     }
   }
 }
