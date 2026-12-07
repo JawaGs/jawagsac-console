@@ -1,0 +1,62 @@
+/*
+ * Jawagsac design tokens.
+ *
+ * Raw values live only in this file, as CSS variables, with one set per theme.
+ * `@theme inline` maps them to Tailwind utilities (bg-surface, text-muted, ...)
+ * and clears Tailwind's default palette, so components cannot use raw colors
+ * like `bg-blue-500`: those classes no longer exist.
+ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --jw-canvas: oklch(0.985 0.002 250);
+  --jw-surface: oklch(1 0 0);
+  --jw-surface-raised: oklch(0.97 0.004 250);
+  --jw-border: oklch(0.9 0.008 250);
+  --jw-text: oklch(0.21 0.02 255);
+  --jw-text-muted: oklch(0.45 0.02 255);
+  --jw-accent: oklch(0.48 0.16 255);
+  --jw-accent-hover: oklch(0.42 0.16 255);
+  --jw-on-accent: oklch(0.99 0 0);
+  --jw-focus: oklch(0.55 0.2 255);
+  --jw-success: oklch(0.45 0.12 150);
+  --jw-warning: oklch(0.5 0.13 70);
+  --jw-danger: oklch(0.5 0.19 27);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --jw-canvas: oklch(0.17 0.01 255);
+  --jw-surface: oklch(0.21 0.012 255);
+  --jw-surface-raised: oklch(0.26 0.014 255);
+  --jw-border: oklch(0.34 0.015 255);
+  --jw-text: oklch(0.95 0.005 255);
+  --jw-text-muted: oklch(0.74 0.015 255);
+  --jw-accent: oklch(0.72 0.13 255);
+  --jw-accent-hover: oklch(0.78 0.11 255);
+  --jw-on-accent: oklch(0.17 0.02 255);
+  --jw-focus: oklch(0.78 0.13 255);
+  --jw-success: oklch(0.76 0.13 150);
+  --jw-warning: oklch(0.8 0.13 80);
+  --jw-danger: oklch(0.72 0.16 25);
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-canvas: var(--jw-canvas);
+  --color-surface: var(--jw-surface);
+  --color-surface-raised: var(--jw-surface-raised);
+  --color-border: var(--jw-border);
+  --color-text: var(--jw-text);
+  --color-muted: var(--jw-text-muted);
+  --color-accent: var(--jw-accent);
+  --color-accent-hover: var(--jw-accent-hover);
+  --color-on-accent: var(--jw-on-accent);
+  --color-focus: var(--jw-focus);
+  --color-success: var(--jw-success);
+  --color-warning: var(--jw-warning);
+  --color-danger: var(--jw-danger);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+}

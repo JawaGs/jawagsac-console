@@ -1,0 +1,9 @@
+{
+  "extends": "@jawagsac/config/tsconfig/react.json",
+  "compilerOptions": {
+    // Remote types pulled from each remote's mf-manifest.json (pnpm types:pull).
+    "paths": { "*": ["./@mf-types/*"] },
+    "types": ["vite/client", "@testing-library/jest-dom/vitest"]
+  },
+  "include": ["src", "@mf-types", "vite.config.ts", "vitest.config.ts"]
+}

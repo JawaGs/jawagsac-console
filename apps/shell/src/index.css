@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@import "@jawagsac/config/tailwind.css";
+@import "@jawagsac/design-system/tokens.css";
+@source "../../../packages/design-system/src";

@@ -1,0 +1,29 @@
+{
+  "name": "jawagsac-console",
+  "private": true,
+  "type": "module",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.26.0",
+      "onFail": "error"
+    },
+    "runtime": {
+      "name": "node",
+      "version": ">=22.22.0",
+      "onFail": "error"
+    }
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "preview": "turbo run preview",
+    "serve:prod": "turbo run build && turbo run preview"
+  },
+  "devDependencies": {
+    "turbo": "2.11.14"
+  }
+}

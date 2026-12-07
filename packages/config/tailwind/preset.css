@@ -1,0 +1,7 @@
+/*
+ * Shared Tailwind v4 "preset" for every app in the monorepo.
+ * Import it right after `@import "tailwindcss";` in each app's entry CSS.
+ */
+
+/* Dark mode follows the theme the shell sets on <html data-theme="dark">. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));

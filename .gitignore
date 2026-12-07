@@ -1,0 +1,12 @@
+node_modules
+dist
+.turbo
+*.tsbuildinfo
+.env*.local
+.DS_Store
+coverage
+# Module Federation temp files (apps/shell/@mf-types is committed on purpose)
+.mf-types-build
+.__mf__temp
+test-results
+playwright-report
